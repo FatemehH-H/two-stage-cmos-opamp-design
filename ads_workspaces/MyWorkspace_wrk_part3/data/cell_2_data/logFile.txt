@@ -1,0 +1,24 @@
+
+hpeesofsim (*) 631.update0.1 Sep  8 2025, MINT version 5
+    (64-bit windows built: Mon Sep 08, 2025 20:46:19 -0700)
+
+***** Simulation started at Sat Aug  8 02:10:04 2026
+      Running on host: "FATEMEHHASA03EB"
+      In Directory: "\\mac\Home\Smile\Uni\Term 6\Elec 3\Project\MyWorkspace_wrk_part3\data"
+      Process ID: 2948
+
+
+
+TRAN Tran1[1] <MyLibrary_wrk_part3_lib:cell_2:schematic>   time=(0 s->200 ns)
+t=1.958e-08   10%  0:18 remaining
+t=3.858e-08   19%  0:16 remaining
+t=5.601e-08   28%  0:15 remaining
+t=7.463e-08   37%  0:13 remaining
+t=9.782e-08   49%  0:10 remaining
+t=1.279e-07   64%  0:07 remaining
+t=1.670e-07   83%  0:03 remaining
+t=2.000e-07  100%
+
+Resource usage:
+  Total stopwatch time     =    22.87 seconds.
+

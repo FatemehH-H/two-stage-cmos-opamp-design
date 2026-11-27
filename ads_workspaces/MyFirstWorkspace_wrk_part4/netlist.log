@@ -1,0 +1,78 @@
+; Top Design: "MyFirstWorkspace_lib:cell_1:schematic"
+; Netlisted using Hierarchy Policy: "Standard"
+
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no TopDesignName="MyFirstWorkspace_lib:cell_1:schematic" DcopOutputNodeVoltages=yes DcopOutputPinCurrents=yes DcopOutputAllSweepPoints=no DcopOutputDcopType=4
+; Library Name: TSMC18RF
+; Cell Name: nmos2v
+; View Name: schematic
+define nmos2v ( P1  P2  P3  P4 ) 
+parameters  m=1  l=180n  w=2u 
+"nch":MOSFET1  P1 P2 P3 P4 Length=l Width=w Mode=1 Noise=yes _M=m 
+end nmos2v
+
+
+Vg=0.9
+
+size=25
+#ifndef tsmc18rf_inc_mcorner
+#define tsmc18rf_inc_mcorner
+#include "//mac/Home/Smile/Uni/Term 6/Elec 3/Project/tsmc18rf_converted//circuit/models/tt_include.net"
+#endif
+#ifndef tsmc18rf_inc_mmodel
+#define tsmc18rf_inc_mmodel
+#include "//mac/Home/Smile/Uni/Term 6/Elec 3/Project/tsmc18rf_converted//circuit/models/rf018.net"
+#endif
+
+Rs=500
+
+RD=8k
+DC:DC1 StatusLevel=2 DevOpPtLevel=0 UseFiniteDiff=no PrintOpPoint=no Restart=1 \
+OutputPlan="DC1_Output" 
+
+OutputPlan:DC1_Output \
+      Type="Output" \
+      UseNodeNestLevel=yes \
+      NodeNestLevel=2 \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2 \
+      UseDeviceCurrentNestLevel=no \
+      DeviceCurrentNestLevel=0 \
+      DeviceCurrentDeviceType="All" \
+      DeviceCurrentSymSyntax=yes \
+      UseCurrentNestLevel=yes \
+      CurrentNestLevel=999 \
+      UseDeviceVoltageNestLevel=no \
+      DeviceVoltageNestLevel=0 \
+      DeviceVoltageDeviceType="All"
+
+AC:AC1 CalcNoise=yes NoiseNode[1]="vout" SortNoise=0 IncludePortNoise=yes BandwidthForNoise=1 Hz FreqConversion=no UseFiniteDiff=no StatusLevel=2 OutputBudgetIV=no DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="AC1_stim" OutputPlan="AC1_Output" 
+
+SweepPlan: AC1_stim Start=10 Hz Stop=100 GHz Dec=1000 
+
+OutputPlan:AC1_Output \
+      Type="Output" \
+      UseNodeNestLevel=yes \
+      NodeNestLevel=2 \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2 \
+      UseDeviceCurrentNestLevel=no \
+      DeviceCurrentNestLevel=0 \
+      DeviceCurrentDeviceType="All" \
+      DeviceCurrentSymSyntax=yes \
+      UseCurrentNestLevel=yes \
+      CurrentNestLevel=999 \
+      UseDeviceVoltageNestLevel=no \
+      DeviceVoltageNestLevel=0 \
+      DeviceVoltageDeviceType="All"
+
+V_Source:SRC3  N__3 0 Type="V_DC" Vdc=5 V SaveCurrent=1 
+R:R2  N__3 vout R=10 kOhm Noise=yes 
+R:R1  N__0 0 R=500 Noise=yes 
+V_Source:SRC1  N__12 vg Type="V_AC" Vdc=0.0 V Vac=polar(1,0) V Freq=freq V_Noise=0 uV SaveCurrent=1 
+V_Source:SRC2  vg 0 Type="V_DC" Vdc=0.9 SaveCurrent=1 
+nmos2v:X1  vout N__12 N__0 0 m=1 l=1u w=55u 

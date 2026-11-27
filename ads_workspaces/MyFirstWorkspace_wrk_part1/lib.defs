@@ -1,0 +1,4 @@
+INCLUDE $HPEESOF_DIR/oalibs/analog_rf.defs
+DEFINE MyFirstWorkspace_lib MyFirstWorkspace_lib
+ASSIGN MyFirstWorkspace_lib libMode shared
+INCLUDE ../tsmc18rf_converted/lib.defs

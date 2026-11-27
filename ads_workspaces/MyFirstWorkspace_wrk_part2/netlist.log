@@ -1,0 +1,119 @@
+; Top Design: "MyFirstWorkspace_lib:cell_1:schematic"
+; Netlisted using Hierarchy Policy: "Standard"
+
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no TopDesignName="MyFirstWorkspace_lib:cell_1:schematic" DcopOutputNodeVoltages=yes DcopOutputPinCurrents=yes DcopOutputAllSweepPoints=no DcopOutputDcopType=2
+; Library Name: TSMC18RF
+; Cell Name: nmos2v
+; View Name: schematic
+define nmos2v ( P1  P2  P3  P4 ) 
+parameters  m=1  l=180n  w=2u 
+"nch":MOSFET1  P1 P2 P3 P4 Length=l Width=w Mode=1 Noise=yes _M=m 
+end nmos2v
+
+; Library Name: TSMC18RF
+; Cell Name: pmos2v
+; View Name: schematic
+define pmos2v ( P1  P2  P3  P4 ) 
+parameters  m=1  l=180n  w=2u 
+"pch":MOSFET1  P1 P2 P3 P4 Length=l Width=w Mode=1 Noise=yes _M=m 
+end pmos2v
+
+V_Source:SRC1  vdd 0 Type="V_DC" Vdc=1.8 V SaveCurrent=1 
+pmos2v:X1  N__13 N__13 vdd vdd m=1 l=500n w=10u 
+I_Source:SRC2  N__13 0 Type="I_DC" Idc=10 uA 
+pmos2v:X2  N__12 N__13 vdd vdd m=10 l=500n w=10u 
+pmos2v:X3  vout N__13 vdd vdd m=30 l=500n w=10u 
+pmos2v:X9  N__18 vin N__12 vdd m=15 l=500n w=5u 
+pmos2v:X10  N__19 N__16 N__12 vdd m=15 l=500n w=5u 
+nmos2v:X8  vout N__19 0 0 m=15 l=500n w=5u 
+nmos2v:X7  N__19 N__18 0 0 m=5 l=500n w=5u 
+nmos2v:X6  N__18 N__18 0 0 m=5 l=500n w=5u 
+V_Source:SRC6  N__16 0 Type="V_DC" Vdc=0.9 V SaveCurrent=1 
+AC:AC1 CalcNoise=no SortNoise=0 IncludePortNoise=yes BandwidthForNoise=1 Hz FreqConversion=no UseFiniteDiff=no StatusLevel=2 OutputBudgetIV=no DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="AC1_stim" OutputPlan="AC1_Output" 
+
+SweepPlan: AC1_stim Start=100 Hz Stop=100 GHz Dec=10000 
+
+OutputPlan:AC1_Output \
+      Type="Output" \
+      UseNodeNestLevel=yes \
+      NodeNestLevel=2 \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2 \
+      UseDeviceCurrentNestLevel=no \
+      DeviceCurrentNestLevel=0 \
+      DeviceCurrentDeviceType="All" \
+      DeviceCurrentSymSyntax=yes \
+      UseCurrentNestLevel=yes \
+      CurrentNestLevel=999 \
+      UseDeviceVoltageNestLevel=no \
+      DeviceVoltageNestLevel=0 \
+      DeviceVoltageDeviceType="All"
+
+#ifndef tsmc18rf_inc_mcorner
+#define tsmc18rf_inc_mcorner
+#include "//mac/Home/Smile/Uni/Term 6/Elec 3/Project/tsmc18rf_converted//circuit/models/tt_include.net"
+#endif
+#ifndef tsmc18rf_inc_mmodel
+#define tsmc18rf_inc_mmodel
+#include "//mac/Home/Smile/Uni/Term 6/Elec 3/Project/tsmc18rf_converted//circuit/models/rf018.net"
+#endif
+DC:DC1 StatusLevel=2 DevOpPtLevel=0 UseFiniteDiff=no PrintOpPoint=no Restart=1 \
+OutputPlan="DC1_Output" 
+
+OutputPlan:DC1_Output \
+      Type="Output" \
+      UseNodeNestLevel=yes \
+      NodeNestLevel=2 \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2 \
+      UseDeviceCurrentNestLevel=no \
+      DeviceCurrentNestLevel=0 \
+      DeviceCurrentDeviceType="All" \
+      DeviceCurrentSymSyntax=yes \
+      UseCurrentNestLevel=yes \
+      CurrentNestLevel=999 \
+      UseDeviceVoltageNestLevel=no \
+      DeviceVoltageNestLevel=0 \
+      DeviceVoltageDeviceType="All"
+
+Tran:Tran1 StartTime=0.0 nsec StopTime=200 msec MaxTimeStep=100 usec LimitStepForTL=yes TimeStepControl=2 TruncTol=7.0 ChargeTol=1.0e-14 IntegMethod=0 MaxGearOrder=2 \
+Mu=0.5 MaxOrder=4 Freq[1]=1.0 GHz Order[1]=3 HB_Window=no \
+HB_Sol=no ImpApprox=no ShortTL_Delay=1.0 psec ImpMode=1 UseInitCond=no \
+LoadGminDC=no CheckKCL=yes CheckOnlyDeltaV=yes OverloadAlert=no DeviceBypass=no \
+MaxIters=10 MaxItersDC=200 DevOpPtLevel=0 StatusLevel=2 OutputAllPoints=yes \
+NoiseScale=1 ImpEnforcePassivity=yes ImpSkipTotalEnergy=1000 ImpLFEOn=yes \
+OutputPlan="Tran1_Output" 
+
+OutputPlan:Tran1_Output \
+      Type="Output" \
+      UseNodeNestLevel=yes \
+      NodeNestLevel=2 \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2 \
+      UseDeviceCurrentNestLevel=no \
+      DeviceCurrentNestLevel=0 \
+      DeviceCurrentDeviceType="All" \
+      DeviceCurrentSymSyntax=yes \
+      UseCurrentNestLevel=yes \
+      CurrentNestLevel=999 \
+      UseDeviceVoltageNestLevel=no \
+      DeviceVoltageNestLevel=0 \
+      DeviceVoltageDeviceType="All"
+
+V_Source:SRC7  vin 0 Type="V_AC" Vdc=0.9 V Vac=polar(1,0) V Freq=freq V_Noise=0 uV SaveCurrent=1 
+pmos2v:X11  N__7 N__13 vdd vdd m=40 l=500n w=1.1u 
+pmos2v:X12  N__19 N__11 N__7 vdd m=15 l=500n w=5u 
+I_Source:SRC10  N__19 0 Type="I_DC" Idc=40 uA 
+V_Source:SRC11  N__11 0 Type="V_DC" Vdc=0.9 V SaveCurrent=1 
+C:C3  N__7 vout C=Cx 
+
+Cx=991 f tune{ 100 f to 10000 f by 10 f }
+Short:DC_Feed1  vout N__10 Mode=-1 
+V_Source:SRC12  N__10 0 Type="V_DC" Vdc=0.9 V SaveCurrent=1 

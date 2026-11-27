@@ -1,0 +1,5 @@
+INCLUDE $HPEESOF_DIR/oalibs/analog_rf.defs
+INCLUDE $HPEESOF_DIR/oalibs/dsp.defs
+DEFINE MyLibrary_wrk_part3_lib MyLibrary_wrk_part3_lib
+ASSIGN MyLibrary_wrk_part3_lib libMode shared
+INCLUDE ../tsmc18rf_converted/lib.defs

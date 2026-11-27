@@ -1,0 +1,20 @@
+
+hpeesofsim (*) 631.update0.1 Sep  8 2025, MINT version 5
+    (64-bit windows built: Mon Sep 08, 2025 20:46:19 -0700)
+
+***** Simulation started at Sat Aug  8 16:33:47 2026
+      Running on host: "FATEMEHHASA03EB"
+      In Directory: "\\mac\Home\Smile\Uni\Term 6\Elec 3\Project\MyWorkspace_wrk_part3\data"
+      Process ID: 2780
+
+
+DC DC1[1] <MyLibrary_wrk_part3_lib:cell_3:schematic>  
+.
+DC convergence achieved in 86 iterations.
+
+AC AC1[1] <MyLibrary_wrk_part3_lib:cell_3:schematic>   freq=(100 Hz->100 GHz)
+
+
+Resource usage:
+  Total stopwatch time     =     3.06 seconds.
+
